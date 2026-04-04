@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Background / Foreground */
+  --color-background: hsl(37 27% 92%);
+  --color-foreground: hsl(0 0% 8%);
+
+  /* Card */
+  --color-card: hsl(37 27% 92%);
+  --color-card-foreground: hsl(0 0% 8%);
+
+  /* Popover */
+  --color-popover: hsl(37 27% 92%);
+  --color-popover-foreground: hsl(0 0% 8%);
+
+  /* Primary */
+  --color-primary: hsl(0 0% 8%);
+  --color-primary-foreground: hsl(37 27% 92%);
+
+  /* Secondary */
+  --color-secondary: hsl(37 20% 86%);
+  --color-secondary-foreground: hsl(0 0% 8%);
+
+  /* Muted */
+  --color-muted: hsl(37 15% 88%);
+  --color-muted-foreground: hsl(0 0% 45%);
+
+  /* Accent */
+  --color-accent: hsl(17 65% 46%);
+  --color-accent-foreground: hsl(37 27% 95%);
+
+  /* Destructive */
+  --color-destructive: hsl(0 84.2% 60.2%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+
+  /* Border / Input / Ring */
+  --color-border: hsl(30 10% 78%);
+  --color-input: hsl(30 10% 78%);
+  --color-ring: hsl(17 65% 46%);
+
+  /* Sidebar */
+  --color-sidebar: hsl(0 0% 98%);
+  --color-sidebar-foreground: hsl(240 5.3% 26.1%);
+  --color-sidebar-primary: hsl(240 5.9% 10%);
+  --color-sidebar-primary-foreground: hsl(0 0% 98%);
+  --color-sidebar-accent: hsl(240 4.8% 95.9%);
+  --color-sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --color-sidebar-border: hsl(220 13% 91%);
+  --color-sidebar-ring: hsl(217.2 91.2% 59.8%);
+
+  /* Border radius */
+  --radius: 0px;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Custom tokens */
+  --color-stats-bg: hsl(0 0% 8%);
+  --color-stats-fg: hsl(37 27% 92%);
+  --color-rule: hsl(30 10% 78%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer components {
+  .rule {
+    @apply border-t border-rule w-full;
+  }
+
+  .accent-italic {
+    @apply text-accent italic;
+    font-family: "Playfair Display", serif;
+  }
+
+  .label-caps {
+    @apply text-xs tracking-[0.2em] uppercase text-muted-foreground;
+    font-family: "Inter", sans-serif;
+  }
+
+  .stats-bar {
+    @apply bg-stats-bg text-stats-fg;
+  }
+
+  .project-number {
+    font-family: "Playfair Display", serif;
+    @apply text-5xl font-light text-foreground/20;
+  }
+}
+
+@layer utilities {
+  .scroll-reveal {
+    animation: scrollReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes scrollReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
