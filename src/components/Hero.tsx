@@ -1,4 +1,11 @@
 import { Button } from "@/components/ui/button";
+import nidhalPhoto from "@/assets/nidhal-photo.jpg";
+
+const links = [
+  { label: "GitHub", href: "https://github.com/Nidhal-Abidi" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/nidhalabidi/" },
+  { label: "Email", href: "mailto:labidinidhal23@gmail.com" },
+];
 
 export default function Hero() {
   return (
@@ -11,44 +18,48 @@ export default function Hero() {
             <br />
             <span className="accent-italic">edge of AI.</span>
           </h1>
-          <div className="flex items-center gap-6 mt-12">
+          <p className="text-muted-foreground text-sm max-w-xl leading-relaxed">
+            Software engineer building AI-powered applications. M.Sc. student
+            in Artificial Intelligence at the University of Passau.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-12">
             <Button variant="hero">
-              <a
-                href="https://www.linkedin.com/in/nidhalabidi/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Get in touch
-              </a>
+              {/* TODO: public/Nidhal-Labidi-CV.pdf is not in the repo yet. Nidhal will add it. */}
+              <a href="/Nidhal-Labidi-CV.pdf">Download CV</a>
             </Button>
-            <span className="hidden md:block text-muted-foreground text-sm max-w-64 leading-relaxed">
-              Full-stack engineer building AI-powered products. Currently at
-              synsugar GmbH, Passau.
-            </span>
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                {...(link.href.startsWith("mailto:")
+                  ? {}
+                  : { target: "_blank", rel: "noopener noreferrer" })}
+                className="label-caps hover:text-foreground transition-colors duration-200"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
-        <div className="hidden lg:flex flex-col items-end gap-4 pt-4">
-          <div className="text-right">
-            <p className="label-caps mb-1">Currently</p>
-            <p className="font-serif text-lg">
-              synsugar · University of Passau
-            </p>
-          </div>
-          <div className="rule w-72 my-4" />
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2">
-              <span className="w-6 h-px bg-muted-foreground inline-block" />
-              Next.js · TypeScript · React
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="w-6 h-px bg-muted-foreground inline-block" />
-              Vercel AI SDK · Supabase · Azure
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="w-6 h-px bg-muted-foreground inline-block" />
-              Docker · PostgreSQL · Prisma
-            </li>
-          </ul>
+        <div className="flex justify-center lg:justify-end">
+          <svg
+            width="0"
+            height="0"
+            style={{ position: "absolute" }}
+            aria-hidden="true"
+          >
+            <defs>
+              <clipPath id="tv-clip" clipPathUnits="objectBoundingBox">
+                <path d="M0.5,0 C0.768,0,0.894,0.056,0.919,0.081 C0.944,0.106,1,0.242,1,0.505 C1,0.768,0.947,0.891,0.919,0.919 C0.891,0.947,0.768,1,0.5,1 C0.202,1,0.11,0.948,0.081,0.919 C0.052,0.89,0,0.768,0,0.5 C0,0.232,0.053,0.109,0.081,0.081 C0.109,0.053,0.232,0,0.5,0" />
+              </clipPath>
+            </defs>
+          </svg>
+          <img
+            src={nidhalPhoto}
+            alt="Nidhal Labidi"
+            className="w-full max-w-[280px] lg:max-w-[420px] aspect-square object-cover"
+            style={{ clipPath: "url(#tv-clip)" }}
+          />
         </div>
       </div>
       <div className="rule mt-24" />

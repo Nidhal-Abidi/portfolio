@@ -1,4 +1,10 @@
-const navItems = ["About", "Projects", "Skills", "Contact"];
+const navItems = [
+  "Experience",
+  "Projects",
+  "Skills",
+  "Education",
+  "Contact",
+];
 
 const Navbar = () => {
   return (
@@ -7,7 +13,7 @@ const Navbar = () => {
         <a href="#" className="font-serif text-xl font-medium tracking-tight">
           Nidhal Labidi
         </a>
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center gap-6 lg:gap-8">
           {navItems.map((item) => (
             <a
               key={item}

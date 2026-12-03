@@ -1,33 +1,41 @@
 const projects = [
   {
     num: "01",
-    title: "Language Whisperer",
-    tag: "AI",
-    description:
-      "Full-stack language learning platform enabling real-time bilingual conversation practice with a microservices pipeline — Whisper STT, Ollama LLM, and Kokoro TTS working in concert.",
-    tech: "TypeScript · Express.js · React · Docker · Ollama",
-    code: "https://github.com/Nidhal-Abidi/languageWhisperer",
-    demo: "https://youtu.be/N1xC4Fe5imU",
+    title: "Price Trail",
+    date: "Nov 2026 — Present",
+    summary:
+      "A public, evidence-backed price history for AI APIs, built from official pricing pages that are fetched every six hours, hashed, and archived to the Wayback Machine.",
+    decision:
+      "An append-only data model where corrections create new records instead of overwriting history.",
+    tech: "Next.js · TypeScript · PostgreSQL · Drizzle · Auth.js · Vercel",
+    // TODO: add Price Trail source repository URL
+    code: undefined,
+    demo: "https://pricetrail.labidi.dev",
   },
   {
     num: "02",
-    title: "Momentum",
-    tag: "Full-Stack",
-    description:
-      "Habit tracking app with side-by-side calendar grids, streak tracking, and an analytics dashboard — built to visualize balance across life domains at a glance.",
-    tech: "Next.js · TypeScript · Prisma · PostgreSQL · TanStack Query",
-    code: "https://github.com/Nidhal-Abidi/momentum",
-    demo: "https://momentum-lemon-one.vercel.app",
+    title: "Pixel World (Prototype)",
+    date: "Nov 2026 — Present",
+    summary:
+      "An AI agent that builds interactive 3D scenes from chat by placing pre-made assets (roads, buildings, NPCs) with typed tools instead of generating code.",
+    decision:
+      "Pre-render scene validation with up to four automatic repair rounds, plus a 12-prompt evaluation harness comparing an open-weight model with a frontier model.",
+    tech: "React Three Fiber · Three.js · Vercel AI SDK · Zod",
+    // TODO: add Pixel World source repository URL
+    // TODO: add Pixel World demo URL
+    code: undefined,
+    demo: undefined,
   },
   {
     num: "03",
-    title: "ACO Visualizer",
-    tag: "Visualisation",
-    description:
-      "Interactive visualizer for three Ant Colony Optimization variants solving the Travelling Salesman Problem — real-time pheromone heatmaps and path analytics via Canvas and Chart.js.",
-    tech: "TypeScript · Svelte · Chart.js · Canvas API",
-    code: "https://github.com/Nidhal-Abidi/MazeMaster",
-    demo: "https://nidhal-abidi.github.io/aco/",
+    title: "Language Whisperer",
+    date: "Apr 2025 — Jul 2025",
+    summary:
+      "A fully local voice-based language practice app (Dockerized Whisper STT, Ollama LLM, Kokoro TTS).",
+    decision: "Zod-validated conversation flows in the Express backend.",
+    tech: "Docker · Ollama · TypeScript · Express · React",
+    code: "https://github.com/Nidhal-Abidi/languageWhisperer",
+    demo: "https://youtu.be/N1xC4Fe5imU",
   },
 ];
 
@@ -63,72 +71,71 @@ const DemoIcon = () => (
   </svg>
 );
 
+const linkClass =
+  "inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-foreground/70 hover:text-accent border border-border hover:border-accent rounded px-3 py-1.5 transition-colors duration-200";
+
 const Projects = () => {
   return (
     <section id="projects" className="py-24 px-8">
       <div className="max-w-[1400px] mx-auto">
-        <p className="label-caps mb-16">Selected Projects</p>
+        <h2 className="label-caps mb-16">Selected Projects</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
           {projects.map((project, i) => (
             <div
               key={project.num}
-              className="group relative border-t border-border pt-8 pb-12 pr-8 transition-colors duration-300"
+              className="group relative border-t border-border pt-8 pb-12 md:pr-8 transition-colors duration-300"
               style={{ animationDelay: `${i * 80}ms` }}
             >
               <div className="flex items-start justify-between mb-6">
                 <span className="project-number">{project.num}</span>
-                <span className="label-caps mt-2">{project.tag}</span>
+                <span className="label-caps mt-2">{project.date}</span>
               </div>
 
               <h3 className="font-serif text-2xl font-medium mb-4 group-hover:text-accent transition-colors duration-200">
                 {project.title}
               </h3>
 
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                {project.description}
+              <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                {project.summary}
               </p>
 
-              <p className="text-xs text-muted-foreground/70 mb-6">
+              <p className="text-xs text-muted-foreground/70 mb-4">
                 {project.tech}
               </p>
 
-              <div className="flex items-center gap-3">
-                <a
-                  href={project.code}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    inline-flex items-center gap-1.5
-                    text-xs font-medium tracking-wide
-                    text-foreground/70 hover:text-accent
-                    border border-border hover:border-accent
-                    rounded px-3 py-1.5
-                    transition-colors duration-200
-                  "
-                  aria-label={`View source code for ${project.title}`}
-                >
-                  <GithubIcon />
-                  Code
-                </a>
+              <p className="text-sm text-foreground/80 leading-relaxed mb-6">
+                {project.decision}
+              </p>
 
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    inline-flex items-center gap-1.5
-                    text-xs font-medium tracking-wide
-                    text-foreground/70 hover:text-accent
-                    border border-border hover:border-accent
-                    rounded px-3 py-1.5
-                    transition-colors duration-200
-                  "
-                  aria-label={`View live demo for ${project.title}`}
-                >
-                  <DemoIcon />
-                  Demo
-                </a>
-              </div>
+              {project.code || project.demo ? (
+                <div className="flex flex-wrap items-center gap-3">
+                  {project.code ? (
+                    <a
+                      href={project.code}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                      aria-label={`View source code for ${project.title}`}
+                    >
+                      <GithubIcon />
+                      Code
+                    </a>
+                  ) : null}
+
+                  {project.demo ? (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                      aria-label={`View live demo for ${project.title}`}
+                    >
+                      <DemoIcon />
+                      Demo
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           ))}
         </div>
