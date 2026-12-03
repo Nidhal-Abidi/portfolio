@@ -1,10 +1,14 @@
 import nidhalPhoto from "@/assets/nidhal-photo.jpg";
+import nidhalPhotoWebp from "@/assets/nidhal-photo.webp";
 
 const links = [
   { label: "GitHub", href: "https://github.com/Nidhal-Abidi" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/nidhalabidi/" },
   { label: "Email", href: "mailto:labidinidhal23@gmail.com" },
 ];
+
+const heroImageClassName =
+  "w-full max-w-[280px] lg:max-w-[420px] aspect-square object-cover";
 
 export default function Hero() {
   return (
@@ -50,12 +54,19 @@ export default function Hero() {
                 </clipPath>
               </defs>
             </svg>
-            <img
-              src={nidhalPhoto}
-              alt="Nidhal Labidi"
-              className="w-full max-w-[280px] lg:max-w-[420px] aspect-square object-cover"
-              style={{ clipPath: "url(#tv-clip)" }}
-            />
+            <picture>
+              <source srcSet={nidhalPhotoWebp} type="image/webp" />
+              <img
+                src={nidhalPhoto}
+                alt="Nidhal Labidi"
+                width={420}
+                height={420}
+                decoding="async"
+                fetchPriority="high"
+                className={heroImageClassName}
+                style={{ clipPath: "url(#tv-clip)" }}
+              />
+            </picture>
           </div>
         </div>
         <div className="rule mt-24" />
