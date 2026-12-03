@@ -9,7 +9,7 @@ const navItems = [
 const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm">
-      <div className="max-w-[1400px] mx-auto px-8 flex items-center justify-between h-16">
+      <div className="site-container flex items-center justify-between h-16">
         <a href="#" className="font-serif text-xl font-medium tracking-tight">
           Nidhal Labidi
         </a>

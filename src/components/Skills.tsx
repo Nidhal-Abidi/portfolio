@@ -34,9 +34,9 @@ const skillGroups = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-24 px-8">
-      <div className="max-w-[1400px] mx-auto">
-        <h2 className="label-caps mb-16">Skills & Tools</h2>
+    <section id="skills" className="section">
+      <div className="site-container">
+        <h2 className="label-caps section-label">Skills & Tools</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0">
           {skillGroups.map((group) => (
             <div
@@ -61,7 +61,6 @@ const Skills = () => {
           ))}
         </div>
       </div>
-      <div className="rule mt-24 max-w-[1400px] mx-auto" />
     </section>
   );
 };

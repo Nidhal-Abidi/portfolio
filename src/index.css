@@ -59,6 +59,12 @@
   --color-stats-bg: hsl(0 0% 8%);
   --color-stats-fg: hsl(37 27% 92%);
   --color-rule: hsl(30 10% 78%);
+  --color-quiet: hsl(0 0% 34%);
+
+  /* Section rhythm. One padding-top per section so neighboring blocks do not double the gap. */
+  --spacing-section: clamp(4rem, 8vw, 7rem);
+  --spacing-label: 2.25rem;
+  --spacing-entry: 2rem;
 }
 
 @layer base {
@@ -103,6 +109,29 @@
   .project-number {
     font-family: "Playfair Display", serif;
     @apply text-5xl font-light text-foreground/20;
+  }
+
+  .site-container {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .section {
+    padding-top: var(--spacing-section);
+  }
+
+  .section-close {
+    padding-bottom: var(--spacing-section);
+  }
+
+  .section-label {
+    margin-bottom: var(--spacing-label);
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent;
   }
 }
 

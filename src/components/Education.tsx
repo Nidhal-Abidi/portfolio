@@ -1,31 +1,63 @@
 const degrees = [
-  "M.Sc. Artificial Intelligence, Universität Passau (Mar 2025–Present)",
-  "M.Sc. Computer Science, Universität Passau (Oct 2021–Feb 2025)",
-  "Engineering Degree in Computer Science, ENSI Manouba, TN (Sep 2019–Sep 2021)",
+  {
+    degree: "M.Sc. Artificial Intelligence",
+    school: "Universität Passau",
+    dates: "Mar 2025–Present",
+  },
+  {
+    degree: "M.Sc. Computer Science",
+    school: "Universität Passau",
+    dates: "Oct 2021–Feb 2025",
+  },
+  {
+    degree: "Engineering Degree in Computer Science",
+    school: "ENSI Manouba, TN",
+    dates: "Sep 2019–Sep 2021",
+  },
+];
+
+const languages = [
+  { name: "English", level: "C1" },
+  { name: "French", level: "B2" },
+  { name: "Arabic", level: "native" },
+  { name: "German", level: "A2, studying toward B1" },
 ];
 
 export default function Education() {
   return (
-    <section id="education" className="py-24 px-8">
-      <div className="max-w-[1400px] mx-auto">
-        <h2 className="label-caps mb-10">Education</h2>
-        <ul className="space-y-4 mb-16">
-          {degrees.map((degree) => (
-            <li
-              key={degree}
-              className="text-sm text-muted-foreground leading-relaxed border-t border-border pt-4"
-            >
-              {degree}
-            </li>
-          ))}
-        </ul>
-        <h2 className="label-caps mb-6">Languages</h2>
-        <p className="text-sm text-muted-foreground leading-relaxed border-t border-border pt-4">
-          English (C1), French (B2), Arabic (native), German (A2, studying
-          toward B1).
-        </p>
+    <section id="education" className="section">
+      <div className="site-container grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-24">
+        <div>
+          <h2 className="label-caps section-label">Education</h2>
+          <ul className="space-y-8">
+            {degrees.map((item) => (
+              <li
+                key={`${item.degree}-${item.dates}`}
+                className="md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-baseline md:gap-x-4"
+              >
+                <p className="font-medium text-foreground">{item.degree}</p>
+                <p className="mt-1 text-sm text-quiet md:col-start-1">
+                  {item.school}
+                </p>
+                <p className="mt-1 text-sm text-quiet md:col-start-2 md:row-start-1 md:mt-0 md:text-right md:whitespace-nowrap">
+                  {item.dates}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="label-caps section-label">Languages</h2>
+          <ul className="space-y-2 text-sm leading-relaxed">
+            {languages.map((language) => (
+              <li key={language.name}>
+                <span className="text-foreground">{language.name}</span>
+                <span className="text-quiet">: {language.level}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <div className="rule mt-24 max-w-[1400px] mx-auto" />
     </section>
   );
 }

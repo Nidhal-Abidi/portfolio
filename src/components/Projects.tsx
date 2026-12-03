@@ -8,8 +8,7 @@ const projects = [
     decision:
       "An append-only data model where corrections create new records instead of overwriting history.",
     tech: "Next.js · TypeScript · PostgreSQL · Drizzle · Auth.js · Vercel",
-    // TODO: add Price Trail source repository URL
-    code: undefined,
+    code: "https://github.com/theidlebranch/priceTrail",
     demo: "https://pricetrail.labidi.dev",
   },
   {
@@ -21,9 +20,8 @@ const projects = [
     decision:
       "Pre-render scene validation with up to four automatic repair rounds, plus a 12-prompt evaluation harness comparing an open-weight model with a frontier model.",
     tech: "React Three Fiber · Three.js · Vercel AI SDK · Zod",
-    // TODO: add Pixel World source repository URL
     // TODO: add Pixel World demo URL
-    code: undefined,
+    code: "https://github.com/theidlebranch/3d-test",
     demo: undefined,
   },
   {
@@ -76,9 +74,9 @@ const linkClass =
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-24 px-8">
-      <div className="max-w-[1400px] mx-auto">
-        <h2 className="label-caps mb-16">Selected Projects</h2>
+    <section id="projects" className="section">
+      <div className="site-container">
+        <h2 className="label-caps section-label">Selected Projects</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
           {projects.map((project, i) => (
             <div
@@ -140,7 +138,6 @@ const Projects = () => {
           ))}
         </div>
       </div>
-      <div className="rule mt-24 max-w-[1400px] mx-auto" />
     </section>
   );
 };
