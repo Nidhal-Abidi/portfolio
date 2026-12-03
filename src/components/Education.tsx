@@ -26,8 +26,8 @@ const languages = [
 export default function Education() {
   return (
     <section id="education" className="section">
-      <div className="site-container grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-24">
-        <div>
+      <div className="site-container grid grid-cols-1 items-stretch md:grid-cols-2">
+        <div className="md:pr-12">
           <h2 className="label-caps section-label">Education</h2>
           <ul className="space-y-8">
             {degrees.map((item) => (
@@ -46,7 +46,7 @@ export default function Education() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="mt-6 border-t border-rule pt-6 md:mt-0 md:border-t-0 md:border-l md:pt-0 md:pl-12">
           <h2 className="label-caps section-label">Languages</h2>
           <ul className="space-y-2 text-sm leading-relaxed">
             {languages.map((language) => (

@@ -72,6 +72,16 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "Inter", sans-serif;
@@ -120,6 +130,7 @@
 
   .section {
     padding-top: var(--spacing-section);
+    scroll-margin-top: 4.5rem;
   }
 
   .section-close {

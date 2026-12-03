@@ -77,64 +77,62 @@ const Projects = () => {
     <section id="projects" className="section">
       <div className="site-container">
         <h2 className="label-caps section-label">Selected Projects</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
+        <div className="grid grid-cols-1 gap-0 md:grid-cols-3">
           {projects.map((project, i) => (
-            <div
+            <article
               key={project.num}
-              className="group relative border-t border-border pt-8 pb-12 md:pr-8 transition-colors duration-300"
+              className="group relative row-span-6 grid grid-rows-subgrid border-t border-border pt-8 pb-12 transition-colors duration-300 md:pr-8"
               style={{ animationDelay: `${i * 80}ms` }}
             >
-              <div className="flex items-start justify-between mb-6">
+              <div className="mb-6 flex items-start justify-between">
                 <span className="project-number">{project.num}</span>
                 <span className="label-caps mt-2">{project.date}</span>
               </div>
 
-              <h3 className="font-serif text-2xl font-medium mb-4 group-hover:text-accent transition-colors duration-200">
+              <h3 className="mb-4 font-serif text-2xl font-medium transition-colors duration-200 group-hover:text-accent">
                 {project.title}
               </h3>
 
-              <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+              <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
                 {project.summary}
               </p>
 
-              <p className="text-xs text-muted-foreground/70 mb-4">
+              <p className="mb-4 text-xs text-muted-foreground/70">
                 {project.tech}
               </p>
 
-              <p className="text-sm text-foreground/80 leading-relaxed mb-6">
+              <p className="mb-6 text-sm leading-relaxed text-foreground/80">
                 {project.decision}
               </p>
 
-              {project.code || project.demo ? (
-                <div className="flex flex-wrap items-center gap-3">
-                  {project.code ? (
-                    <a
-                      href={project.code}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={linkClass}
-                      aria-label={`View source code for ${project.title}`}
-                    >
-                      <GithubIcon />
-                      Code
-                    </a>
-                  ) : null}
+              <div className="flex flex-wrap items-center gap-3">
+                {project.code ? (
+                  <a
+                    href={project.code}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                    aria-label={`View source code for ${project.title}`}
+                  >
+                    <GithubIcon />
+                    Code
+                  </a>
+                ) : null}
 
-                  {project.demo ? (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={linkClass}
-                      aria-label={`View live demo for ${project.title}`}
-                    >
-                      <DemoIcon />
-                      Demo
-                    </a>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
+                {project.demo ? (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                    aria-label={`View live demo for ${project.title}`}
+                  >
+                    <DemoIcon />
+                    Demo
+                  </a>
+                ) : null}
+              </div>
+            </article>
           ))}
         </div>
       </div>
